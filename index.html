@@ -1,24 +1,371 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbxOVr9LM4qXysnmvGQMO4oycJGW-HfP-vcCK9pHrXYbkFHKGRYKQLV5CPl_jLcHQM2tjA/exec">
   <title>Kê khai người phụ thuộc năm 2026</title>
+  <meta charset="utf-8">
   <style>
-    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #edf2f6; color: #142c40; }
+    :root {
+      color-scheme: light;
+      --navy: #10283e;
+      --ink: #142c40;
+      --muted: #4d6274;
+      --teal: #00665d;
+      --border: #d7e1e9;
+      --paper: #fff;
+      --background: #edf2f6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background: var(--background);
+    }
+    * { box-sizing: border-box; }
     body { margin: 0; }
-    main { max-width: 37rem; margin: 10vh auto 0; padding: 1.6rem; }
-    h1 { font-size: clamp(1.55rem, 5vw, 2.15rem); }
-    p { line-height: 1.6; }
-    a { color: #00665d; font-weight: 650; }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #207cba; outline-offset: 3px; }
+
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(115deg, #0e243b 10%, #17485b 100%); color: #fff; }
+    .hero::after {
+      content: ''; position: absolute; z-index: -1; pointer-events: none;
+      inline-size: 29rem; aspect-ratio: 1; inset: -11rem max(-10rem, calc((100vw - 80rem) / 2)) auto auto;
+      border-radius: 50%; border: 1px solid #8fddd03d;
+      box-shadow: 0 0 0 2.6rem #8fddd012, 0 0 0 5.2rem #8fddd00d, 0 0 0 7.8rem #8fddd008;
+    }
+    .hero-inner, .layout { width: min(100% - 3rem, 74rem); margin-inline: auto; }
+    .hero-inner { padding-block: clamp(2rem, 3.8vw, 3.35rem) clamp(2.2rem, 4.2vw, 3.6rem); }
+    .period { display: inline-block; margin-bottom: .9rem; padding: .35rem .7rem; border: 1px solid #a6efe04d; border-radius: 999px; background: #82d6c41f; color: #d1f5ee; font-size: .83rem; font-weight: 650; }
+    h1 { max-width: 20ch; font-size: clamp(1.95rem, 4vw, 3.15rem); line-height: 1.12; letter-spacing: -.035em; }
+    .intro { margin-top: .85rem; color: #dfebf2; max-width: 39rem; line-height: 1.6; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.5rem; align-items: start; padding-block: 1.65rem 3.2rem; }
+    .form-column { min-width: 0; }
+    .card, .guide, .status, .actions { background: var(--paper); border: 1px solid var(--border); border-radius: 1rem; box-shadow: 0 5px 18px #10283e08; }
+    .card { margin: 0 0 1rem; padding: clamp(1.05rem, 2.4vw, 1.55rem); }
+    .card-title, .actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .8rem; }
+    .card-title { padding-bottom: .92rem; border-bottom: 1px solid #e6edf1; }
+    .card h2, .guide h2 { font-size: 1.13rem; line-height: 1.4; letter-spacing: -.015em; }
+    .card-heading { display: flex; align-items: center; gap: .7rem; }
+    .section-mark { width: .34rem; height: 1.15rem; border-radius: 2rem; background: #008471; flex: none; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.05rem; margin-top: 1.05rem; }
+    .wide { grid-column: 1 / -1; }
+    label { display: grid; min-width: 0; align-content: start; gap: .42rem; font-size: .9rem; font-weight: 650; }
+    .optional { color: var(--muted); font-weight: 450; }
+    input, select {
+      width: 100%; min-width: 0; min-height: 2.85rem; padding: .58rem .75rem; border: 1px solid #aebfcb;
+      border-radius: .54rem; background: #fbfdfe; color: var(--ink); font-size: 1rem;
+    }
+    input::placeholder { color: #526777; }
+    input:focus, select:focus { background: #fff; border-color: var(--teal); }
+    .months { margin: .12rem 0; padding: .85rem; background: #edf6f4; border: 1px solid #d8ebe6; border-radius: .68rem; }
+    .months .grid { margin-top: .65rem; }
+    .months-caption { color: #23574f; font-weight: 700; font-size: .85rem; }
+    .actions { padding: .85rem 1rem; }
+    button {
+      display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.8rem;
+      padding: .57rem .95rem; border-radius: .58rem; border: 1px solid #88aaa5;
+      background: #fff; color: #07584f; font-weight: 700; cursor: pointer;
+    }
+    button:not(:disabled):hover { background: #eaf6f3; }
+    button.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    button.primary:not(:disabled):hover { background: #004c46; border-color: #004c46; }
+    button.remove { min-height: 2.3rem; padding: .35rem .55rem; border-color: transparent; color: #942c36; font-size: .86rem; }
+    button.remove:not(:disabled):hover { background: #fff0f1; }
+    button:disabled { opacity: .55; cursor: default; }
+    .plus { font-size: 1.3em; font-weight: 500; line-height: .9; }
+    .guide { padding: 1.15rem; }
+    .guide h2 { margin-bottom: .9rem; }
+    .guide dl { margin: 0; }
+    .guide dt { font-size: .89rem; font-weight: 730; }
+    .guide dd { margin: .25rem 0 .85rem; color: var(--muted); font-size: .87rem; line-height: 1.55; }
+    .guide dd:last-child { margin-bottom: 0; }
+    .guide .count { display: block; margin-top: 1rem; padding: .65rem .7rem; border-radius: .5rem; color: #175b52; background: #edf6f4; font-weight: 690; font-size: .85rem; }
+    .status { margin-block: .85rem; padding: .8rem 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+    .status:empty { position: absolute; padding: 0; border: 0; width: 0; height: 0; overflow: hidden; }
+    .status.error { color: #85212a; background: #fff1f2; border-color: #ecc8cd; }
+    .status.success { color: #14544c; background: #edf8f3; border-color: #abd9cb; }
+
+    @media (max-width: 58rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 38rem) {
+      .hero-inner, .layout { width: calc(100% - 1.5rem); }
+      .layout { padding-top: .9rem; gap: 1rem; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .months .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+      .actions { align-items: stretch; flex-direction: column; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Kê khai người phụ thuộc năm 2026</h1>
-    <p>Đang chuyển đến biểu mẫu. Nếu trình duyệt chưa tự chuyển, hãy <a href="https://script.google.com/macros/s/AKfycbxOVr9LM4qXysnmvGQMO4oycJGW-HfP-vcCK9pHrXYbkFHKGRYKQLV5CPl_jLcHQM2tjA/exec">mở biểu mẫu kê khai</a>.</p>
-    <p><a href="Huong_dan_ke_khai_va_nop_thue_TNCN_2026.pdf">Xem hướng dẫn thuế TNCN (PDF)</a></p>
+  <main data-year="2026">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="period">Kỳ tính thuế 2026</div>
+        <h1>Kê khai người phụ thuộc</h1>
+        <p class="intro">Dành cho giáo viên kê khai người phụ thuộc đã đăng ký và thời gian tính giảm trừ trong năm.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="form-column">
+        <noscript><p>Hãy bật JavaScript để gửi phiếu kê khai.</p></noscript>
+        <form id="declaration" method="post">
+          <section class="card" aria-labelledby="teacher-title">
+            <div class="card-title">
+              <div class="card-heading"><span class="section-mark" aria-hidden="true"></span><h2 id="teacher-title">Thông tin giáo viên</h2></div>
+            </div>
+            <div class="grid">
+              <label>Họ và tên <input name="teacherName" maxlength="120" autocomplete="name" placeholder="Nhập họ tên đầy đủ" required></label>
+              <label>MST hoặc số định danh cá nhân <input name="teacherId" maxlength="14" inputmode="numeric" placeholder="Nhập đúng theo hồ sơ thuế" required></label>
+            </div>
+          </section>
+          <div id="dependents"></div>
+          <div class="actions">
+            <button id="add" type="button"><span class="plus" aria-hidden="true">+</span> Thêm người phụ thuộc</button>
+            <button class="primary" id="submit" type="submit" disabled>Gửi kê khai</button>
+          </div>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite" tabindex="-1"></p>
+        <button id="restart" type="button" hidden>Kê khai mới</button>
+      </div>
+
+      <aside class="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">Cách điền phiếu</h2>
+        <dl>
+          <dt>Đối chiếu giấy tờ</dt>
+          <dd>Ghi họ tên, ngày sinh và số giấy tờ đúng theo hồ sơ của người phụ thuộc.</dd>
+          <dt>Chọn tháng giảm trừ</dt>
+          <dd>Nếu đủ điều kiện cả năm, chọn từ 01/2026 đến 12/2026.</dd>
+          <dt>Hồ sơ đang chờ duyệt</dt>
+          <dd>Liên hệ kế toán trường nếu hồ sơ chưa được duyệt hoặc thông tin chưa khớp.</dd>
+        </dl>
+        <span class="count" id="count" aria-live="polite"></span>
+        <p style="margin-top:1rem"><a href="Huong_dan_ke_khai_va_nop_thue_TNCN_2026.pdf">Hướng dẫn thuế TNCN (PDF)</a></p>
+      </aside>
+    </div>
   </main>
+
+  <template id="dependent-template">
+    <section class="card dependent">
+      <div class="card-title">
+        <div class="card-heading"><span class="section-mark" aria-hidden="true"></span><h2 class="dependent-title"></h2></div>
+        <button class="remove" type="button">Xóa dòng này</button>
+      </div>
+      <div class="grid">
+        <label>Họ và tên người phụ thuộc <input name="name" maxlength="120" required></label>
+        <label><span>Ngày sinh <span class="optional">(dd/mm/yyyy)</span></span><input name="dob" placeholder="05/09/2015" maxlength="10" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" required></label>
+        <label><span>MST người phụ thuộc <span class="optional">(nếu có)</span></span><input name="taxId" maxlength="14" inputmode="numeric"></label>
+        <label>Quan hệ với giáo viên <select name="relationship" required>
+          <option value="">Chọn quan hệ</option><option>Con</option><option>Vợ</option><option>Chồng</option><option>Cha</option><option>Mẹ</option><option>Khác</option>
+        </select></label>
+        <label>Loại giấy tờ <select name="documentType" required>
+          <option value="">Chọn loại giấy tờ</option><option>Số định danh cá nhân</option><option>Hộ chiếu</option><option>Giấy khai sinh</option>
+        </select></label>
+        <label>Số giấy tờ <input name="documentNumber" maxlength="45" required></label>
+        <div class="months wide" role="group" aria-label="Thời gian tính giảm trừ">
+          <p class="months-caption">Thời gian tính giảm trừ</p>
+          <div class="grid">
+            <label>Từ tháng <select name="startMonth" required><option value="">Chọn tháng</option></select></label>
+            <label>Đến tháng <select name="endMonth" required><option value="">Chọn tháng</option></select></label>
+          </div>
+        </div>
+        <label class="wide"><span>Ghi chú <span class="optional">(nếu có)</span></span><input name="note" maxlength="400"></label>
+      </div>
+    </section>
+  </template>
+
+  <script>
+    const form = document.getElementById('declaration');
+    const dependents = document.getElementById('dependents');
+    const template = document.getElementById('dependent-template');
+    const add = document.getElementById('add');
+    const submit = document.getElementById('submit');
+    const restart = document.getElementById('restart');
+    const status = document.getElementById('status');
+    const count = document.getElementById('count');
+    const year = document.querySelector('main').dataset.year;
+    const maxDependents = 30;
+    let requestId = newId();
+    let sending = false;
+
+    function newId() {
+      return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    function numberSections() {
+      Array.from(dependents.children).forEach((section, index) => {
+        section.querySelector('.dependent-title').textContent = 'Người phụ thuộc ' + (index + 1);
+        section.querySelector('.remove').hidden = dependents.children.length === 1;
+      });
+      const total = dependents.children.length;
+      add.disabled = total >= maxDependents;
+      count.textContent = 'Số người phụ thuộc trên phiếu: ' + total;
+    }
+
+    function addDependent(focus) {
+      if (dependents.children.length >= maxDependents) return;
+      const section = template.content.firstElementChild.cloneNode(true);
+      for (const select of section.querySelectorAll('[name="startMonth"], [name="endMonth"]')) {
+        for (let month = 1; month <= 12; month += 1) {
+          select.add(new Option(String(month).padStart(2, '0') + '/' + year, month));
+        }
+      }
+      section.querySelector('.remove').addEventListener('click', () => {
+        section.remove();
+        numberSections();
+        add.focus();
+      });
+      dependents.append(section);
+      numberSections();
+      if (focus) section.querySelector('input').focus();
+    }
+
+    function setMessage(message, type = '') {
+      status.textContent = message;
+      status.className = type ? 'status ' + type : 'status';
+    }
+
+    function setSending(active) {
+      sending = active;
+      for (const control of form.elements) control.disabled = active;
+      if (!active) numberSections();
+      submit.textContent = active ? 'Đang gửi…' : 'Gửi kê khai';
+      form.setAttribute('aria-busy', String(active));
+    }
+
+    add.addEventListener('click', () => addDependent(true));
+    addDependent(false);
+
+    const endpoint = 'https://script.google.com/macros/s/AKfycbxOVr9LM4qXysnmvGQMO4oycJGW-HfP-vcCK9pHrXYbkFHKGRYKQLV5CPl_jLcHQM2tjA/exec';
+    const pagesOrigin = /^https:\/\/[a-z0-9-]+\.github\.io$/i;
+    const googleReceiptOrigin = /^https:\/\/(?:script\.google\.com|script\.googleusercontent\.com|[a-z0-9-]+-script\.googleusercontent\.com)$/i;
+    let pendingPayload = null;
+
+    function receiptFromFrame(source, frame) {
+      try {
+        let current = source;
+        for (let depth = 0; current && depth < 6; depth += 1) {
+          if (current === frame.contentWindow) return true;
+          const parent = current.parent;
+          if (parent === current) return false;
+          current = parent;
+        }
+      } catch (_) {
+        return false;
+      }
+      return false;
+    }
+
+    function postDeclaration(body, reference) {
+      return new Promise((resolve, reject) => {
+        const frame = document.createElement('iframe');
+        frame.name = 'tncn-receipt-' + newId();
+        frame.hidden = true;
+        frame.title = 'Phản hồi lưu phiếu';
+
+        const transport = document.createElement('form');
+        transport.method = 'POST';
+        transport.action = endpoint;
+        transport.target = frame.name;
+        transport.hidden = true;
+        for (const [name, value] of Object.entries({ siteOrigin: window.location.origin, declaration: body })) {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          transport.append(input);
+        }
+
+        const cleanup = () => {
+          window.clearTimeout(timer);
+          window.removeEventListener('message', receive);
+          transport.remove();
+          frame.remove();
+        };
+        function receive(event) {
+          if (!googleReceiptOrigin.test(event.origin) || !receiptFromFrame(event.source, frame)) return;
+          const receipt = event.data;
+          if (!receipt || receipt.type !== 'tncn-2026-receipt' || receipt.reference !== reference ||
+              typeof receipt.ok !== 'boolean' || typeof receipt.message !== 'string') return;
+          cleanup();
+          resolve(receipt);
+        }
+        const timer = window.setTimeout(() => {
+          cleanup();
+          reject(new Error('Chưa nhận được xác nhận lưu. Bấm gửi lại trên trang này với thông tin cũ. Mã phiếu ' + reference + '.'));
+        }, 30000);
+
+        window.addEventListener('message', receive);
+        try {
+          document.body.append(frame, transport);
+          transport.submit();
+        } catch (_) {
+          cleanup();
+          reject(new Error('Chưa gửi được phiếu. Vui lòng thử lại.'));
+        }
+      });
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (sending) return;
+      if (!pagesOrigin.test(window.location.origin)) {
+        setMessage('Vui lòng mở biểu mẫu bằng link GitHub Pages của trường để gửi dữ liệu.', 'error');
+        status.focus();
+        return;
+      }
+      const payload = {
+        requestId,
+        teacherName: form.elements.teacherName.value,
+        teacherId: form.elements.teacherId.value,
+        dependents: Array.from(dependents.children, section => Object.fromEntries(
+          Array.from(section.querySelectorAll('[name]'), control => [control.name, control.value]),
+        )),
+      };
+      const body = JSON.stringify(payload);
+      if (pendingPayload !== null && pendingPayload !== body) {
+        setMessage('Phiếu trước chưa có xác nhận. Hãy gửi lại với thông tin cũ hoặc liên hệ kế toán với mã phiếu ' + requestId + '.', 'error');
+        status.focus();
+        return;
+      }
+
+      pendingPayload = body;
+      setSending(true);
+      setMessage('Đang gửi thông tin cho kế toán trường…');
+      try {
+        const result = await postDeclaration(body, requestId);
+        if (!result.ok) {
+          if (result.validationError === true) pendingPayload = null;
+          setMessage(result.message, 'error');
+          return;
+        }
+        pendingPayload = null;
+        form.reset();
+        dependents.replaceChildren();
+        form.hidden = true;
+        count.hidden = true;
+        restart.hidden = false;
+        setMessage('Đã gửi kê khai. Mã phiếu ' + result.reference + '.', 'success');
+      } catch (error) {
+        setMessage(error.message, 'error');
+      } finally {
+        setSending(false);
+        status.focus();
+      }
+    });
+
+
+    restart.addEventListener('click', () => {
+      requestId = newId();
+      dependents.replaceChildren();
+      form.hidden = false;
+      count.hidden = false;
+      restart.hidden = true;
+      addDependent(false);
+      setMessage('');
+      form.elements.teacherName.focus();
+    });
+    submit.disabled = false;
+  </script>
 </body>
 </html>
