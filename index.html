@@ -103,6 +103,25 @@
       .months .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
       .actions { align-items: stretch; flex-direction: column; }
     }
+    .side-column { display: grid; min-width: 0; gap: 1rem; }
+    .tax-jump { display: inline-block; margin-top: .85rem; color: #d1f5ee; font-weight: 650; text-underline-offset: .2em; }
+    .tax-calculator { scroll-margin-top: 1rem; }
+    .tax-fields { display: grid; gap: .75rem; }
+    .tax-calculator .tax-check { display: flex; align-items: flex-start; gap: .45rem; font-weight: 500; }
+    .tax-calculator input[type="checkbox"] { width: 1rem; min-width: 1rem; min-height: 1rem; margin: .15rem 0; padding: 0; accent-color: var(--teal); }
+    .tax-calculator button[type="submit"] { width: 100%; margin-top: .8rem; }
+    .tax-help { color: var(--muted); line-height: 1.5; font-size: .82rem; }
+    .tax-help a { color: var(--teal); text-underline-offset: .17em; }
+    .tax-scope { margin: .75rem 0 .5rem; }
+    .tax-error { margin-top: .65rem; color: #85212a; line-height: 1.45; font-size: .87rem; }
+    .tax-result { margin: .9rem 0; padding: .75rem; border: 1px solid #d5ebe4; border-radius: .66rem; background: #edf6f4; font-size: .87rem; }
+    .tax-result strong { display: block; margin: .2rem 0 .55rem; font-size: 1.43rem; color: #07584f; overflow-wrap: anywhere; }
+    .tax-result dl.tax-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: .35rem .5rem; }
+    .tax-result dl.tax-summary dd { margin: 0; overflow-wrap: anywhere; text-align: right; }
+    .tax-result dl.tax-summary dt { font-weight: 600; }
+    .tax-result details { border-top: 1px solid #d3e7e1; margin-top: .65rem; padding-top: .5rem; }
+    .tax-result summary { cursor: pointer; font-weight: 700; }
+    .tax-result ul { padding-left: 1.1rem; margin: .4rem 0 0; }
   </style>
 </head>
 <body>
@@ -112,6 +131,7 @@
         <div class="period">Kỳ tính thuế 2026</div>
         <h1>Kê khai người phụ thuộc</h1>
         <p class="intro">Dành cho giáo viên kê khai người phụ thuộc đã đăng ký và thời gian tính giảm trừ trong năm.</p>
+        <a class="tax-jump" href="#tinh-thue">Tính thuế TNCN 2026</a>
       </div>
     </header>
 
@@ -149,7 +169,8 @@
         <button id="restart" type="button" hidden>Kê khai mới</button>
       </div>
 
-      <aside class="guide" aria-labelledby="guide-title">
+      <aside class="side-column" aria-label="Hướng dẫn và tính thuế">
+        <section class="guide" aria-labelledby="guide-title">
         <h2 id="guide-title">Cách điền phiếu</h2>
         <dl>
           <dt>Đối chiếu giấy tờ</dt>
@@ -161,6 +182,48 @@
         </dl>
         <span class="count" id="count" aria-live="polite"></span>
         <p style="margin-top:1rem"><a href="Huong_dan_ke_khai_va_nop_thue_TNCN_2026.pdf">Hướng dẫn thuế TNCN (PDF)</a></p>
+        </section>
+      <section class="guide tax-calculator" id="tinh-thue" aria-labelledby="tax-title">
+        <h2 id="tax-title">Tính thuế TNCN 2026</h2>
+        <form id="tax-form" method="post" autocomplete="off">
+          <div class="tax-fields">
+            <label>Kỳ và cách tính
+              <select id="tax-mode">
+                <option value="month">Tiền lương theo tháng</option>
+                <option value="year">Quyết toán cả năm</option>
+                <option value="short">Thù lao ngắn hạn từng lần</option>
+              </select>
+            </label>
+            <label><span id="tax-income-label">Thu nhập chịu thuế tháng (đồng)</span><input id="tax-income" inputmode="numeric" required placeholder="Ví dụ 25.000.000"></label>
+            <div id="tax-deductions" class="tax-fields">
+              <label>Bảo hiểm bắt buộc cá nhân đóng (đồng)<input id="tax-insurance" inputmode="numeric" placeholder="0"></label>
+              <label><span id="tax-dependent-label">Số người phụ thuộc đủ điều kiện</span><input id="tax-dependents" inputmode="numeric" value="0" aria-describedby="tax-dependent-help"></label>
+              <p id="tax-dependent-help" class="tax-help" hidden>Mỗi người được giảm trừ 1 tháng tính là 1 tháng. Ví dụ, một người đủ 12 tháng và một người đủ 5 tháng thì nhập 17.</p>
+              <label>Khoản giảm trừ hợp lệ khác (đồng)<input id="tax-other" inputmode="numeric" placeholder="0"></label>
+              <label id="tax-personal-option" class="tax-check"><input id="tax-personal" type="checkbox" checked> Tính giảm trừ bản thân tại đơn vị này</label>
+              <label id="tax-withheld-option" hidden>Thuế đã khấu trừ hoặc tạm nộp (đồng)<input id="tax-withheld" inputmode="numeric" placeholder="Nhập nếu muốn đối chiếu"></label>
+            </div>
+            <div id="tax-short-options" class="tax-fields" hidden>
+              <p class="tax-help">Dành cho cá nhân cư trú không ký hợp đồng lao động hoặc ký dưới 3 tháng.</p>
+              <label class="tax-check"><input id="tax-commitment" type="checkbox"> Đơn vị đã nhận cam kết hợp lệ để tạm chưa khấu trừ</label>
+              <label class="tax-check"><input id="tax-requested" type="checkbox"> Cá nhân yêu cầu khấu trừ khi chi dưới 5 triệu đồng</label>
+            </div>
+          </div>
+          <button id="tax-submit" class="primary" type="submit" disabled>Tính thuế</button>
+        </form>
+        <p id="tax-error" class="tax-error" role="alert" hidden></p>
+        <div id="tax-result" class="tax-result" aria-live="polite" hidden>
+          <p id="tax-result-label">Thuế TNCN ước tính</p>
+          <strong id="tax-total"></strong>
+          <dl id="tax-summary" class="tax-summary"></dl>
+          <details id="tax-breakdown" hidden>
+            <summary>Chi tiết theo bậc thuế</summary>
+            <ul id="tax-bands"></ul>
+          </details>
+        </div>
+        <p id="tax-scope" class="tax-help tax-scope">Dành cho tiền lương, tiền công của cá nhân cư trú. Nhập thu nhập chịu thuế sau khi loại các khoản được miễn hoặc không tính thuế.</p>
+        <p class="tax-help"><a href="https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm" target="_blank" rel="noopener noreferrer">Biểu thuế 2026</a> · <a href="https://xaydungchinhsach.chinhphu.vn/quy-dinh-giam-tru-gia-canh-119260703144038062.htm" target="_blank" rel="noopener noreferrer">Giảm trừ</a> · <a href="https://xaydungchinhsach.chinhphu.vn/quy-dinh-moi-ve-khau-tru-thue-thu-nhap-ca-nhan-119260703150410707.htm" target="_blank" rel="noopener noreferrer">Khấu trừ</a></p>
+      </section>
       </aside>
     </div>
   </main>
@@ -476,6 +539,143 @@
       form.elements.teacherName.focus();
     });
     submit.disabled = false;
+  </script>
+  <script>
+  function progressiveTax({ annual, income, insurance, dependents, other, applyPersonal }) {
+    const personal = annual ? 186000000 : applyPersonal ? 15500000 : 0;
+    const family = dependents * 6200000;
+    const taxable = Math.max(0, income - insurance - personal - family - other);
+    const ceilings = [10000000, 30000000, 60000000, 100000000, Infinity];
+    const rates = [5, 10, 20, 30, 35];
+    let lower = 0;
+    let taxInHundredths = 0;
+    const bands = ceilings.map((ceiling, index) => {
+      const upper = annual ? ceiling * 12 : ceiling;
+      const part = Math.max(0, Math.min(taxable, upper) - lower);
+      lower = upper;
+      const tax = part * rates[index];
+      taxInHundredths += tax;
+      return { part, rate: rates[index], tax: tax / 100 };
+    });
+    return { personal, family, taxable, total: Math.round(taxInHundredths / 100), bands };
+  }
+
+  function shortWithholding(income, commitment, requested) {
+    if (commitment) return { total: 0, note: 'Tạm chưa khấu trừ theo cam kết hợp lệ.' };
+    if (income < 5000000 && !requested) return { total: 0, note: 'Dưới 5 triệu đồng/lần, cá nhân chưa yêu cầu khấu trừ.' };
+    return { total: Math.round(income / 10), note: 'Áp dụng khấu trừ 10% trên khoản thu nhập chịu thuế.' };
+  }
+
+  function wholeNumber(value, label, required = false) {
+    const text = value.trim();
+    if (!text && !required) return 0;
+    if (!/^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]{1,3}(?: [0-9]{3})+)$/.test(text)) {
+      throw new Error('Nhập ' + label + ' bằng số nguyên, ví dụ 25000000 hoặc 25.000.000.');
+    }
+    const number = Number(text.replace(/[. ]/g, ''));
+    if (!Number.isSafeInteger(number) || number > 1000000000000) throw new Error('Giá trị ' + label + ' vượt giới hạn nhập.');
+    return number;
+  }
+
+  (() => {
+    const get = name => document.getElementById('tax-' + name);
+    const form = get('form');
+    const mode = get('mode');
+    const currency = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 });
+    const amount = value => currency.format(value) + ' đ';
+
+    function clearResult() {
+      get('result').hidden = true;
+      get('error').hidden = true;
+    }
+
+    function applyMode() {
+      const annual = mode.value === 'year';
+      const short = mode.value === 'short';
+      get('income-label').textContent = short ? 'Thù lao chịu thuế mỗi lần (đồng)' : annual ? 'Thu nhập chịu thuế cả năm (đồng)' : 'Thu nhập chịu thuế tháng (đồng)';
+      get('income').placeholder = short ? 'Ví dụ 5.000.000' : annual ? 'Ví dụ 300.000.000' : 'Ví dụ 25.000.000';
+      get('dependent-label').textContent = annual ? 'Tổng số tháng giảm trừ của tất cả người phụ thuộc' : 'Số người phụ thuộc đủ điều kiện';
+      get('dependent-help').hidden = !annual;
+      get('deductions').hidden = short;
+      get('personal-option').hidden = annual;
+      get('withheld-option').hidden = !annual;
+      get('short-options').hidden = !short;
+      get('scope').hidden = short;
+      get('income').value = '';
+      for (const field of ['insurance', 'other', 'withheld']) get(field).value = '';
+      get('dependents').value = '0';
+      get('commitment').checked = false;
+      get('requested').checked = false;
+      get('personal').checked = true;
+      clearResult();
+    }
+
+    function showSummary(items) {
+      const list = get('summary');
+      list.replaceChildren();
+      for (const [label, value] of items) {
+        const term = document.createElement('dt');
+        const definition = document.createElement('dd');
+        term.textContent = label;
+        definition.textContent = value;
+        list.append(term, definition);
+      }
+    }
+
+    mode.addEventListener('change', applyMode);
+    form.addEventListener('input', clearResult);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      clearResult();
+      try {
+        const income = wholeNumber(get('income').value, 'thu nhập chịu thuế', true);
+        const short = mode.value === 'short';
+        const annual = mode.value === 'year';
+        if (short) {
+          const result = shortWithholding(income, get('commitment').checked, get('requested').checked);
+          get('result-label').textContent = 'Thuế tạm khấu trừ';
+          get('total').textContent = amount(result.total);
+          showSummary([['Sau khấu trừ', amount(income - result.total)], ['Cách tính', result.note]]);
+          get('breakdown').hidden = true;
+        } else {
+          const insurance = wholeNumber(get('insurance').value, 'bảo hiểm');
+          const other = wholeNumber(get('other').value, 'khoản giảm trừ khác');
+          const dependents = wholeNumber(get('dependents').value, annual ? 'số tháng giảm trừ' : 'số người phụ thuộc');
+          if (!Number.isSafeInteger(dependents * 6200000)) throw new Error('Kiểm tra lại số người phụ thuộc hoặc tổng số tháng giảm trừ.');
+          const result = progressiveTax({ annual, income, insurance, dependents, other, applyPersonal: get('personal').checked });
+          get('result-label').textContent = annual ? 'Thuế TNCN cả năm ước tính' : 'Thuế TNCN tháng ước tính';
+          get('total').textContent = amount(result.total);
+          const summary = [
+            ['Giảm trừ bản thân', amount(result.personal)],
+            ['Giảm trừ người phụ thuộc', amount(result.family)],
+            ['Tổng giảm trừ và bảo hiểm', amount(result.personal + result.family + insurance + other)],
+            ['Thu nhập tính thuế', amount(result.taxable)],
+          ];
+          if (annual && get('withheld').value.trim()) {
+            const withheld = wholeNumber(get('withheld').value, 'thuế đã khấu trừ hoặc tạm nộp');
+            const difference = result.total - withheld;
+            summary.push(['Thuế đã khấu trừ hoặc tạm nộp', amount(withheld)]);
+            summary.push([difference < 0 ? 'Nộp thừa ước tính' : 'Còn phải nộp ước tính', amount(Math.abs(difference))]);
+          }
+          showSummary(summary);
+          get('bands').replaceChildren();
+          for (const band of result.bands.filter(item => item.part > 0)) {
+            const row = document.createElement('li');
+            row.textContent = amount(band.part) + ' × ' + band.rate + '% = ' + amount(band.tax);
+            get('bands').append(row);
+          }
+          get('breakdown').hidden = !result.taxable;
+        }
+        get('result').hidden = false;
+      } catch (error) {
+        get('error').textContent = error.message;
+        get('error').hidden = false;
+      }
+    });
+
+    applyMode();
+    get('submit').disabled = false;
+  })();
   </script>
 </body>
 </html>
