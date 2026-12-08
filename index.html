@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biểu mẫu kê khai người phụ thuộc và hướng dẫn thuế thu nhập cá nhân năm 2026 cho trường công lập.">
+  <title>Kê khai người phụ thuộc năm 2026</title>
+  <style>
+    :root{color-scheme:light;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#edf2f6;color:#142c40}
+    *{box-sizing:border-box}
+    body,h1,h2,p{margin:0}
+    [hidden]{display:none!important}
+    a:focus-visible{outline:3px solid #2385ba;outline-offset:4px}
+    .shell{width:min(100% - 2rem,62rem);margin-inline:auto}
+    .hero{position:relative;isolation:isolate;overflow:hidden;color:white;background:linear-gradient(116deg,#0e243b,#17485b)}
+    .hero::after{content:'';position:absolute;z-index:-1;width:28rem;aspect-ratio:1;right:-3rem;top:-12rem;border:1px solid #8fddd03d;border-radius:50%;box-shadow:0 0 0 2.6rem #8fddd012,0 0 0 5.2rem #8fddd00d,0 0 0 7.8rem #8fddd008;pointer-events:none}
+    .hero .shell{padding-block:clamp(2.5rem,6vw,5.25rem)}
+    .period{display:inline-block;margin-bottom:1rem;padding:.38rem .72rem;border:1px solid #a6efe048;border-radius:999px;background:#82d6c41f;color:#d1f5ee;font-size:.85rem;font-weight:650}
+    h1{max-width:19ch;font-size:clamp(2.15rem,5vw,3.5rem);letter-spacing:-.04em;line-height:1.1}
+    .hero p{margin-top:.85rem;color:#dfebf2;line-height:1.6}
+    main{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-block:1.4rem 3rem}
+    article{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:.8rem;padding:clamp(1.2rem,3vw,1.8rem);background:#fff;border:1px solid #d7e1e9;border-radius:1rem;box-shadow:0 5px 18px #10283e08}
+    h2{font-size:1.3rem;line-height:1.35;letter-spacing:-.015em}
+    article p{line-height:1.65;color:#3f5869}
+    .action-slot{margin-top:auto;padding-top:.4rem;width:100%}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:2.8rem;padding:.62rem 1rem;border:1px solid #84aca4;border-radius:.55rem;color:#07584f;font-weight:700;text-decoration:none}
+    .button:hover{background:#eaf6f3}
+    .primary{background:#00665d;color:#fff;border-color:#00665d}
+    .primary:hover{background:#004c46}
+    .unavailable{padding:.72rem .85rem;background:#edf6f4;border-radius:.55rem;color:#24584f;font-size:.9rem}
+    @media(max-width:42rem){main{grid-template-columns:1fr}.button{width:100%}}
+  </style>
+  <script src="site-config.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <div class="period">Kỳ tính thuế 2026</div>
+      <h1>Kê khai người phụ thuộc</h1>
+      <p>Biểu mẫu dành cho giáo viên và tài liệu thuế TNCN dành cho kế toán trường.</p>
+    </div>
+  </header>
+  <main class="shell">
+    <article aria-labelledby="form-heading">
+      <h2 id="form-heading">Biểu mẫu dành cho giáo viên</h2>
+      <p>Kê khai người phụ thuộc đã đăng ký và thời gian tính giảm trừ. Có thể gửi nhiều người phụ thuộc trên cùng một phiếu.</p>
+      <div class="action-slot">
+        <a id="form-link" class="button primary" hidden>Mở biểu mẫu kê khai</a>
+        <p id="form-notice" class="unavailable">Trường chưa cung cấp đường dẫn biểu mẫu. Vui lòng liên hệ kế toán trường.</p>
+      </div>
+    </article>
+    <article aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Hướng dẫn dành cho kế toán</h2>
+      <p>Quy trình rà soát hồ sơ người phụ thuộc, nộp tờ khai, nộp tiền qua Kho bạc hoặc ngân hàng và quyết toán năm.</p>
+      <div class="action-slot">
+        <a class="button" href="Huong_dan_ke_khai_va_nop_thue_TNCN_2026.pdf">Xem hướng dẫn PDF</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
